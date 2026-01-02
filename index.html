@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>에이블리</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <script src="https://kit.fontawesome.com/f2566ec0ed.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('.gnb>li').mouseenter(function(){
+                $(this).children('ul').stop().slideDown();
+            });
+            $('.gnb>li').mouseleave(function(){
+                $(this).children('ul').stop().slideUp();
+            });
+
+            $(".topup").click(function(){
+                $('html, body').stop().scrollTop(0);
+            });
+
+            $('.prev').click(function(){
+                $('.panel>li').last().prependTo('.panel'); 
+                $('.panel').css('margin-left', '-100%'); 
+                $('.panel').stop().animate({'margin-left': '0'}, 700);
+            })
+
+            $('.next').click(function(){
+                $('.panel').stop().animate({'margin-left':'-100%'}, 700, function(){
+                    $('.panel>li').first().appendTo('.panel');
+                    $('.panel').css('margin-left', 0); 
+                });
+            });
+
+            let autoSlide = setInterval(function(){
+                $('.panel').stop().animate({'margin-left': '-100%'}, 700, function(){
+                    $('.panel>li').first().appendTo('.panel');
+                    $('.panel').css('margin-left', '0')
+                });
+            }, 3000);
+
+            $('.carousel').mouseenter(function(){
+                clearInterval(autoSlide);
+            });
+            $('.carousel').mouseleave(function(){
+                autoSlide = setInterval(function(){
+                $('.panel').stop().animate({'margin-left': '-100%'}, 700, function(){
+                    $('.panel>li').first().appendTo('.panel');
+                    $('.panel').css('margin-left', '0')
+                });
+            }, 3000);
+            })
+
+            $('#lookbook .sticks li').mouseenter(function(){
+                $('#lookbook .sticks li').children('p').css({'font-size' : '24px'});
+                $(this).children('p').css({'font-size' : '28px'});
+                $('#lookbook .sticks li').children('p').css({'font-weight' : '300'});
+                $(this).children('p').css({'font-weight' : '700'});
+                $('#lookbook .sticks li').children('div').css({'width' : '100px'});
+                $(this).children('div').css({'width' : '200px'});             
+            });
+
+            //best1
+            $('#best1 .best-img li').mouseenter(function(){
+                $('#best1 .best-img li').removeClass('active');
+                $(this).addClass('active')
+                $('#best1 .best-img li').children('.black-box').css({'opacity' : '0'});
+                $(this).children('.black-box').css({'opacity' : '1'});
+                $('#best1 .best-img li').children('p').css({'opacity' : '0'});
+                $(this).children('p').css({'opacity' : '1'});
+            });
+
+            $('#best1 .tab-btn li').click(function(){
+                let x = $(this).index();
+
+                $('#best1 .tab-btn li').removeClass('active');
+                $(this).addClass('active');
+
+                $('#best1 .tab-content>li').hide();
+                let $currentTab = $('#best1 .tab-content>li').eq(x).show();
+
+                // active 초기화
+                $currentTab.find('.best-img li').removeClass('active');
+                $currentTab.find('.best-img li').first().addClass('active');
+
+                // 🔥 opacity 초기화 (이게 빠져 있었음)
+                $currentTab.find('.black-box').css({ opacity: '0' });
+                $currentTab.find('p').css({ opacity: '0' });
+
+                $currentTab.find('.best-img li').first().children('.black-box').css({ opacity: '1' });
+                $currentTab.find('.best-img li').first().children('p').css({ opacity: '1' });
+            });
+
+            //best2
+            $('#best2 .best-img li').mouseenter(function(){
+                $('#best2 .best-img li').removeClass('active');
+                $(this).addClass('active')
+                $('#best2 .best-img li').children('.black-box').css({'opacity' : '0'});
+                $(this).children('.black-box').css({'opacity' : '1'});
+                $('#best2 .best-img li').children('p').css({'opacity' : '0'});
+                $(this).children('p').css({'opacity' : '1'});
+            });
+
+            $('#best2 .tab-btn li').click(function(){
+                let x = $(this).index();
+
+                $('#best2 .tab-btn li').removeClass('active');
+                $(this).addClass('active');
+
+                $('#best2 .tab-content>li').hide();
+                let $currentTab = $('#best2 .tab-content>li').eq(x).show();
+
+                // active 초기화
+                $currentTab.find('.best-img li').removeClass('active');
+                $currentTab.find('.best-img li').first().addClass('active');
+
+                // 🔥 opacity 초기화 (이게 빠져 있었음)
+                $currentTab.find('.black-box').css({ opacity: '0' });
+                $currentTab.find('p').css({ opacity: '0' });
+
+                $currentTab.find('.best-img li').first().children('.black-box').css({ opacity: '1' });
+                $currentTab.find('.best-img li').first().children('p').css({ opacity: '1' });
+            });
+
+            //best3
+            $('#best3 .best-img li').mouseenter(function(){
+                $('#best3 .best-img li').removeClass('active');
+                $(this).addClass('active')
+                $('#best3 .best-img li').children('.black-box').css({'opacity' : '0'});
+                $(this).children('.black-box').css({'opacity' : '1'});
+                $('#best3 .best-img li').children('p').css({'opacity' : '0'});
+                $(this).children('p').css({'opacity' : '1'});
+            });
+
+            $('#best3 .tab-btn li').click(function(){
+                let x = $(this).index();
+
+                $('#best3 .tab-btn li').removeClass('active');
+                $(this).addClass('active');
+
+                $('#best3 .tab-content>li').hide();
+                let $currentTab = $('#best3 .tab-content>li').eq(x).show();
+
+                // active 초기화
+                $currentTab.find('.best-img li').removeClass('active');
+                $currentTab.find('.best-img li').first().addClass('active');
+
+                // 🔥 opacity 초기화 (이게 빠져 있었음)
+                $currentTab.find('.black-box').css({ opacity: '0' });
+                $currentTab.find('p').css({ opacity: '0' });
+
+                $currentTab.find('.best-img li').first().children('.black-box').css({ opacity: '1' });
+                $currentTab.find('.best-img li').first().children('p').css({ opacity: '1' });
+            });
+
+            //best4
+            $('#best4 .best-img li').mouseenter(function(){
+                $('#best4 .best-img li').removeClass('active');
+                $(this).addClass('active')
+                $('#best4 .best-img li').children('.black-box').css({'opacity' : '0'});
+                $(this).children('.black-box').css({'opacity' : '1'});
+                $('#best4 .best-img li').children('p').css({'opacity' : '0'});
+                $(this).children('p').css({'opacity' : '1'});
+            });
+
+            $('#best4 .tab-btn li').click(function(){
+                let x = $(this).index();
+
+                $('#best4 .tab-btn li').removeClass('active');
+                $(this).addClass('active');
+
+                $('#best4 .tab-content>li').hide();
+                let $currentTab = $('#best4 .tab-content>li').eq(x).show();
+
+                // active 초기화
+                $currentTab.find('.best-img li').removeClass('active');
+                $currentTab.find('.best-img li').first().addClass('active');
+
+                // 🔥 opacity 초기화 (이게 빠져 있었음)
+                $currentTab.find('.black-box').css({ opacity: '0' });
+                $currentTab.find('p').css({ opacity: '0' });
+
+                $currentTab.find('.best-img li').first().children('.black-box').css({ opacity: '1' });
+                $currentTab.find('.best-img li').first().children('p').css({ opacity: '1' });
+            });
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-wrap">
+            <h1 class="logo"><a href="index.html"><img src="images/logo_header.png" alt="에이블리 로고"></a></h1>
+            <nav>
+                <ul class="gnb">
+                    <li><a href="#" class="madebyus">OUTER</a>
+                        <ul>
+                            <li><a href="#">패딩</a></li>
+                            <li><a href="#">가디건</a></li>
+                            <li><a href="jaket.html" class="madebyus">코트/자켓</a></li>
+                            <li><a href="#">바람막이/플리스</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">TOP</a>
+                        <ul>
+                            <li><a href="#">티셔츠</a></li>
+                            <li><a href="#">맨투맨/후드</a></li>
+                            <li><a href="#">블라우스/셔츠</a></li>
+                            <li><a href="#">민소매/나시</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">BOTTOM</a>
+                        <ul>
+                            <li><a href="#">팬츠</a></li>
+                            <li><a href="#">슬랙스</a></li>
+                            <li><a href="#">데님</a></li>
+                            <li><a href="#">원피스/스커트</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">ETC</a>
+                        <ul>
+                            <li><a href="#">신발/가방</a></li>
+                            <li><a href="#">뷰티</a></li>
+                            <li><a href="#">펫용품</a></li>
+                            <li><a href="#">잡화</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#" class="madebyus">STORY</a>
+                        <ul>
+                            <li><a href="information.html" class="madebyus">브랜드소개</a></li>
+                            <li><a href="#">고객문의</a></li>
+                            <li><a href="#">입점문의</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="event.html" class="madebyus">EVENT</a></li>
+                </ul>
+            </nav>
+            <div class="icons">
+                <a href="#"><img src="images/icon01.png" alt="검색"></a>
+                <a href="#"><img src="images/icon02.png" alt="마이페이지"></a>
+                <a href="#"><img src="images/icon03.png" alt="좋아요"></a>
+                <a href="#"><img src="images/icon04.png" alt="장바구니"></a>
+            </div>
+        </div>
+        <!-- 퀵메뉴 -->
+        <ul class="quickmenu">
+            <li class = "topup"><i class="fa-solid fa-sort-up"></i></li>
+            <li class = "topup"><span>TOP</span></li>
+            <li><i class="fa-solid fa-magnifying-glass"></i></li>
+            <li><span>검색</span></li>
+            <li>
+                <div class="kaka-wrap">
+                    <img class="kaka1" src="images/kakao.png" alt="kakao">
+                    <img class="kaka2" src="images/kakao2.png" alt="kakao2">
+                </div>
+            </li>
+            <li><span>톡톡문의</span></li>
+        </ul>
+    </header>
+
+    <main>
+        <section id="banner-main">
+            <div class="carousel">
+                <ul class="panel">
+                    <li><img src="images/banner-main01.jpg" alt="배너 이미지1"></li>
+                    <li><img src="images/banner-main02.jpg" alt="배너 이미지2"></li>
+                    <li><img src="images/banner-main03.jpg" alt="배너 이미지3"></li>
+                </ul>
+                <div class="prev">&lt;</div>
+                <div class="next">&gt;</div>
+            </div>
+        </section>
+
+        <section id="coupon">
+            <h2>이번주는 여기서 쇼핑하세요!</h2>
+            <ul>
+                <li>
+                    <a href="#">
+                        <p>무센트</p>
+                        <p>최대 50% 할인 쿠폰</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p>Jeep</p>
+                        <p>장바구니 10% 할인쿠폰</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p>Lee</p>
+                        <p>Lee 최대 세일 혜택</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p>스파오</p>
+                        <p>SPA 브랜드위크 할인</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p>챔피온</p>
+                        <p>최대 60% 할인쿠폰</p>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section id="lookbook">
+            <h2>에이블리 추천 룩북</h2>
+            <div class="lookbook-img">
+                <div class="img-box"><a href="#"><img src="images/lookbook01.jpg" alt="룩북 이미지 봄1"></a></div>
+                <div class="img-box"><a href="#"><img src="images/lookbook02.png" alt="룩북 이미지 봄2"></a></div>
+                <div class="colors">
+                    <p>퍼스널컬러 선택</p>
+                    <ul class="sticks">
+                        <li>
+                            <p>봄웜</p>
+                            <div></div>
+                        </li>
+                        <li>
+                            <p>여름쿨</p>
+                            <div></div>
+                        </li>
+                        <li>
+                            <p>가을웜</p>
+                            <div></div>
+                        </li>
+                        <li>
+                            <p>겨울쿨</p>
+                            <div></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="best1">
+            <h2>가격대별 BEST</h2>
+            <ul class="tab-btn">
+                <li class="active">
+                    <p>3만원 이하</p>
+                </li>
+                <li>
+                    <p>3~5만원</p>
+                </li>
+                <li>
+                    <p>5~10만원</p>
+                </li>
+                <li>
+                    <p>10만원 이상</p>
+                </li>
+            </ul>
+            <ul class="tab-content">
+                <li class="i-price">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>다잇템 슬리브리스 딥브이넥</p>
+                            <p><span>46%</span> 29,600원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>[800장돌파] 스트로베리 티셔츠 3color</p>
+                            <p><span>22%</span> 17,970원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>체링르 사삭거리는 여성 인견 반바지</p>
+                            <p><span>21%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>캉캉 무지 러플 미니스커트</p>
+                            <p><span>20%</span> 15,500원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-age">
+                    <ul class="best-img">
+                        <li>
+                            <div class="black-box"></div>
+                            <p>레인보우 단추 지퍼 스트링 크롭 숏 패딩 <br/>(4color)</p>
+                            <p><span>46%</span> 24,800원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>데이플레인 무지 맨투맨</p>
+                            <p><span>5%</span> 15,700원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>톤앤결 스티치 스트라이프셔츠 - 3 color</p>
+                            <p><span>18%</span> 36,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>콜린 피그먼트 오버 후드티</p>
+                            <p><span>19%</span> 64,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>르첼 사이드 핀턱 와이드 팬츠</p>
+                            <p><span>40%</span> 21,780원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-padding">
+                    <ul class="best-img">
+                        <li>
+                            <div class="black-box"></div>
+                            <p>겨울 여성 학생 덕다운패딩 </p>
+                            <p><span>20%</span> 27,090원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>언커버 uncover 파우더 패딩 겨울 점퍼 <br/>(4color)</p>
+                            <p><span>20%</span> 60,000원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>다온샵 구구패딩점퍼</p>
+                            <p><span>10%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>크림슈가 파스텔 스트링 오버핏 크롭 <br/>숏패딩 점퍼</p>
+                            <p><span>3%</span> 34,900원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-time">
+                    <ul class="best-img">
+                        <li>
+                            <div class="black-box"></div>
+                            <p>울 라운드넥 루즈핏 니트</p>
+                            <p><span>20%</span> 25,840원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>스타일아유 브이넥 스웨터 여성 루즈핏</p>
+                            <p><span>10%</span> 25,830원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>나이니 루이모 루즈핏 하찌 후드 니트 가디건</p>
+                            <p><span>10%</span> 24,210원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>털 보트넥니트 화이트 그레이 날개사 블랙 <br/>루즈핏 입술넥</p>
+                            <p><span>35%</span> 25,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>몽드 여리핏 시스루 레이어드 이중 블라우스 <br/>가디건 2color</p>
+                            <p><span>26%</span> 29,640원</p>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="more-wrap">
+                <button class="more">
+                    <span>더보기</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="best2">
+            <h2>연령대별 BEST</h2>
+            <ul class="tab-btn">
+                <li class="active">
+                    <p>10대</p>
+                </li>
+                <li>
+                    <p>20대</p>
+                </li>
+                <li>
+                    <p>30대</p>
+                </li>
+                <li>
+                    <p>40대 이상</p>
+                </li>
+            </ul>
+            <ul class="tab-content">
+                <li class="i-age">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>레인보우 단추 지퍼 스트링 크롭 숏 패딩 <br/>(4color)</p>
+                            <p><span>46%</span> 24,800원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>데이플레인 무지 맨투맨</p>
+                            <p><span>5%</span> 15,700원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>톤앤결 스티치 스트라이프셔츠 - 3 color</p>
+                            <p><span>18%</span> 36,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>콜린 피그먼트 오버 후드티</p>
+                            <p><span>19%</span> 64,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>르첼 사이드 핀턱 와이드 팬츠</p>
+                            <p><span>40%</span> 21,780원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-padding">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>겨울 여성 학생 덕다운패딩 </p>
+                            <p><span>20%</span> 27,090원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>언커버 uncover 파우더 패딩 겨울 점퍼 <br/>(4color)</p>
+                            <p><span>20%</span> 60,000원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>다온샵 구구패딩점퍼</p>
+                            <p><span>10%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>크림슈가 파스텔 스트링 오버핏 크롭 <br/>숏패딩 점퍼</p>
+                            <p><span>3%</span> 34,900원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-time">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>울 라운드넥 루즈핏 니트</p>
+                            <p><span>20%</span> 25,840원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>스타일아유 브이넥 스웨터 여성 루즈핏</p>
+                            <p><span>10%</span> 25,830원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>나이니 루이모 루즈핏 하찌 후드 니트 가디건</p>
+                            <p><span>10%</span> 24,210원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>털 보트넥니트 화이트 그레이 날개사 블랙 <br/>루즈핏 입술넥</p>
+                            <p><span>35%</span> 25,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>몽드 여리핏 시스루 레이어드 이중 블라우스 <br/>가디건 2color</p>
+                            <p><span>26%</span> 29,640원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-price">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>다잇템 슬리브리스 딥브이넥</p>
+                            <p><span>46%</span> 29,600원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>[800장돌파] 스트로베리 티셔츠 3color</p>
+                            <p><span>22%</span> 17,970원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>체링르 사삭거리는 여성 인견 반바지</p>
+                            <p><span>21%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>캉캉 무지 러플 미니스커트</p>
+                            <p><span>20%</span> 15,500원</p>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="more-wrap">
+                <button class="more">
+                    <span>더보기</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="best3">
+            <h2>아우터 BEST</h2>
+            <ul class="tab-btn">
+                <li class="active">
+                    <p>패딩</p>
+                </li>
+                <li>
+                    <p>가디건</p>
+                </li>
+                <li>
+                    <p>코트/자켓</p>
+                </li>
+                <li>
+                    <p>바람막이/플리스</p>
+                </li>
+            </ul>
+            <ul class="tab-content">
+                <li class="i-padding">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>겨울 여성 학생 덕다운패딩 </p>
+                            <p><span>20%</span> 27,090원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>언커버 uncover 파우더 패딩 겨울 점퍼 <br/>(4color)</p>
+                            <p><span>20%</span> 60,000원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>다온샵 구구패딩점퍼</p>
+                            <p><span>10%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>크림슈가 파스텔 스트링 오버핏 크롭 <br/>숏패딩 점퍼</p>
+                            <p><span>3%</span> 34,900원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-time">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>울 라운드넥 루즈핏 니트</p>
+                            <p><span>20%</span> 25,840원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>스타일아유 브이넥 스웨터 여성 루즈핏</p>
+                            <p><span>10%</span> 25,830원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>나이니 루이모 루즈핏 하찌 후드 니트 가디건</p>
+                            <p><span>10%</span> 24,210원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>털 보트넥니트 화이트 그레이 날개사 블랙 <br/>루즈핏 입술넥</p>
+                            <p><span>35%</span> 25,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>몽드 여리핏 시스루 레이어드 이중 블라우스 <br/>가디건 2color</p>
+                            <p><span>26%</span> 29,640원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-price">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>다잇템 슬리브리스 딥브이넥</p>
+                            <p><span>46%</span> 29,600원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>[800장돌파] 스트로베리 티셔츠 3color</p>
+                            <p><span>22%</span> 17,970원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>체링르 사삭거리는 여성 인견 반바지</p>
+                            <p><span>21%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>캉캉 무지 러플 미니스커트</p>
+                            <p><span>20%</span> 15,500원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-age">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>레인보우 단추 지퍼 스트링 크롭 숏 패딩 <br/>(4color)</p>
+                            <p><span>46%</span> 24,800원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>데이플레인 무지 맨투맨</p>
+                            <p><span>5%</span> 15,700원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>톤앤결 스티치 스트라이프셔츠 - 3 color</p>
+                            <p><span>18%</span> 36,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>콜린 피그먼트 오버 후드티</p>
+                            <p><span>19%</span> 64,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>르첼 사이드 핀턱 와이드 팬츠</p>
+                            <p><span>40%</span> 21,780원</p>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="more-wrap">
+                <button class="more">
+                    <span>더보기</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="best4">
+            <h2>타임특가 BEST</h2>
+            <ul class="tab-btn">
+                <li class="active">
+                    <p>9일(일)-12일(수)</p>
+                </li>
+                <li>
+                    <p>13일(목)-16일(일)</p>
+                </li>
+                <li>
+                    <p>17일(월)-20일(목)</p>
+                </li>
+                <li>
+                    <p>21일(금)-24일(월)</p>
+                </li>
+            </ul>
+            <ul class="tab-content">
+                <li class="i-time">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>울 라운드넥 루즈핏 니트</p>
+                            <p><span>20%</span> 25,840원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>스타일아유 브이넥 스웨터 여성 루즈핏</p>
+                            <p><span>10%</span> 25,830원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>나이니 루이모 루즈핏 하찌 후드 니트 가디건</p>
+                            <p><span>10%</span> 24,210원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>털 보트넥니트 화이트 그레이 날개사 블랙 <br/>루즈핏 입술넥</p>
+                            <p><span>35%</span> 25,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>몽드 여리핏 시스루 레이어드 이중 블라우스 <br/>가디건 2color</p>
+                            <p><span>26%</span> 29,640원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-price">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>다잇템 슬리브리스 딥브이넥</p>
+                            <p><span>46%</span> 29,600원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>[800장돌파] 스트로베리 티셔츠 3color</p>
+                            <p><span>22%</span> 17,970원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>체링르 사삭거리는 여성 인견 반바지</p>
+                            <p><span>21%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>캉캉 무지 러플 미니스커트</p>
+                            <p><span>20%</span> 15,500원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-age">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>레인보우 단추 지퍼 스트링 크롭 숏 패딩 <br/>(4color)</p>
+                            <p><span>46%</span> 24,800원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>데이플레인 무지 맨투맨</p>
+                            <p><span>5%</span> 15,700원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>톤앤결 스티치 스트라이프셔츠 - 3 color</p>
+                            <p><span>18%</span> 36,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>콜린 피그먼트 오버 후드티</p>
+                            <p><span>19%</span> 64,900원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>르첼 사이드 핀턱 와이드 팬츠</p>
+                            <p><span>40%</span> 21,780원</p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="i-padding">
+                    <ul class="best-img">
+                        <li class="active">
+                            <div class="black-box"></div>
+                            <p>겨울 여성 학생 덕다운패딩 </p>
+                            <p><span>20%</span> 27,090원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>언커버 uncover 파우더 패딩 겨울 점퍼 <br/>(4color)</p>
+                            <p><span>20%</span> 60,000원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>다온샵 구구패딩점퍼</p>
+                            <p><span>10%</span> 18,720원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>픽앤샵 여자 통바지 캐주얼 팬츠</p>
+                            <p><span>10%</span> 16,650원</p>
+                        </li>
+                        <li>
+                            <div class="black-box"></div>
+                            <p>크림슈가 파스텔 스트링 오버핏 크롭 <br/>숏패딩 점퍼</p>
+                            <p><span>3%</span> 34,900원</p>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="more-wrap">
+                <button class="more">
+                    <span>더보기</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h1 class="logo"><a href="#"><img src="images/logo_footer.png" alt="에이블리 로고"></a></h1>
+        <ul class="info">
+            <li>(주)에이블리코퍼레이션</li>
+            <li>대표: 강석훈</li>
+            <li>사업자등록번호 164-87-00149</li>
+            <li>통신판매업신고번호 2021-서울서초-2450</li>
+            <li>전화: 1833-8021</li>
+            <li>이메일: support@a-bly.com</li>
+            <li>주소: 서울특별시 서초구 강남대로 465, 9층</li>
+        </ul>
+        <ul class="foot-menu">
+            <li><a href="#">개인정보처리방침</a></li>
+            <li><a href="#">서비스 이용 약관</a></li>
+            <li><a href="#">청소년 보호정책</a></li>
+            <li><a href="#">에스크로 가입확인</a></li>
+            <li><a href="#">사업자정보확인</a></li>
+            <li><a href="#">입점안내</a></li>
+            <li><a href="#">FAQ</a></li>
+        </ul>
+        <div class="copyright">
+            © 2024.ABLY Corp., Inc. All rights reserved
+        </div>
+        <div class="sns">
+            <a href="#"><img src="images/sns01.png" alt="인스타그램"></a>
+            <a href="#"><img src="images/sns02.png" alt="유튜브"></a>
+            <a href="#"><img src="images/sns03.png" alt="틱톡"></a>
+            <a href="#"><img src="images/sns04.png" alt="트위터"></a>
+        </div>
+    </footer>
+</body>
+</html>
